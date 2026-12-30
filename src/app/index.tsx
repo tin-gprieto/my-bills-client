@@ -1,12 +1,12 @@
 import Constants from 'expo-constants';
-import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetchHealth, type Health } from '@/api/health';
+import { Brand } from '@/components/brand';
 import { StatusRow } from '@/components/status-row';
-import { colors } from '@/constants/theme';
+import { type Colors, useThemedStyles } from '@/theme';
 
 type Check = Health & { checkedAt: Date };
 
@@ -17,6 +17,7 @@ async function runCheck(): Promise<Check> {
 export default function SystemStatusScreen() {
   const [check, setCheck] = useState<Check | null>(null);
   const [loading, setLoading] = useState(true);
+  const styles = useThemedStyles(createStyles);
 
   useEffect(() => {
     runCheck().then((result) => {
@@ -42,10 +43,9 @@ export default function SystemStatusScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Text style={styles.brand}>MyBills</Text>
+          <Brand />
           <Text style={styles.title}>{title}</Text>
         </View>
         <View style={styles.card}>
@@ -82,22 +82,22 @@ export default function SystemStatusScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: 20, gap: 32 },
-  header: { gap: 16, paddingTop: 72 },
-  brand: { fontSize: 17, fontWeight: '700', color: colors.primary },
-  title: { fontSize: 32, fontWeight: '700', color: colors.text },
-  card: { backgroundColor: colors.surface, borderRadius: 16, paddingHorizontal: 16 },
-  checkedAt: { fontSize: 14, color: colors.muted },
-  footer: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: 20 },
-  button: {
-    minHeight: 52,
-    borderRadius: 26,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonDisabled: { opacity: 0.6 },
-  buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '700' },
-});
+const createStyles = (colors: Colors) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    content: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: 20, gap: 32 },
+    header: { gap: 16, paddingTop: 72 },
+    title: { fontSize: 32, fontWeight: '700', color: colors.text },
+    card: { backgroundColor: colors.surface, borderRadius: 16, paddingHorizontal: 16 },
+    checkedAt: { fontSize: 14, color: colors.muted },
+    footer: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: 20 },
+    button: {
+      minHeight: 52,
+      borderRadius: 26,
+      backgroundColor: colors.primary,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    buttonDisabled: { opacity: 0.6 },
+    buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '700' },
+  });
